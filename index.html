@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yakiniku | ياكيني كو - نكهة اليابان في قلب عبري</title>
+    <meta name="description" content="مطعم ياباني عصري فاخر في ولاية عبري - سلطنة عمان. استمتع بألذ أطباق السوشي، النودلز، والأرز المقلي الفاخر.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Tajawal', 'sans-serif'] },
+                    colors: {
+                        jpBlack: '#0d0d0d',
+                        jpDark: '#161616',
+                        jpRed: '#8B0000',
+                        jpCrimson: '#A30000',
+                        jpGold: '#D4AF37',
+                        jpGoldHover: '#E5C158'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        html { scroll-behavior: smooth; }
+        .blur-backdrop { backdrop-filter: blur(12px); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0d0d0d; }
+        ::-webkit-scrollbar-thumb { background: #8B0000; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+        .transition-premium { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="bg-jpBlack text-gray-100 font-sans antialiased overflow-x-hidden">
+
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-jpBlack/90 border-b border-jpGold/10 blur-backdrop transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl font-black tracking-widest bg-gradient-to-l from-jpGold to-amber-200 bg-clip-text text-transparent">YAKINIKU</span>
+                    <span class="text-[10px] text-jpRed border border-jpRed/50 px-1.5 py-0.5 rounded font-bold tracking-wider">ياكيني كو</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-reverse space-x-8">
+                    <a href="#home" class="text-xs font-bold text-gray-300 hover:text-jpGold transition-premium">الرئيسية</a>
+                    <a href="#about" class="text-xs font-bold text-gray-300 hover:text-jpGold transition-premium">من نحن</a>
+                    <a href="#menu" class="text-xs font-bold text-gray-300 hover:text-jpGold transition-premium">المنيو الفاخر</a>
+                    <a href="#contact" class="text-xs font-bold text-gray-300 hover:text-jpGold transition-premium">اتصل بنا</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleCart()" class="relative p-2 text-gray-300 hover:text-jpGold transition duration-300">
+                        <i class="fas fa-shopping-bag text-lg"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-jpRed text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+                    </button>
+                    <button onclick="toggleDashboard()" class="text-[11px] border border-jpGold/50 text-jpGold px-3 py-1.5 rounded hover:bg-jpGold hover:text-jpBlack font-bold transition-premium">
+                        <i class="fas fa-chart-pie ml-1"></i> لوحة الإدارة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=1920&q=80" alt="Yakiniku Main Dish" class="w-full h-full object-cover opacity-25 scale-105 transition-all duration-1000">
+            <div class="absolute inset-0 bg-gradient-to-t from-jpBlack via-jpBlack/60 to-transparent"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-4xl mx-auto px-4 text-center mt-12">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-jpRed/10 border border-jpRed/30 text-jpGold mb-6 animate-pulse">
+                <i class="fas fa-star text-[10px]"></i>
+                <span class="text-xs font-bold tracking-wide">التقييم الأعلى في عبري 4.9 ★</span>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-black text-white mb-6 leading-tight">
+                نكهة اليابان في <br><span class="bg-gradient-to-r from-jpGold via-amber-200 to-jpGold bg-clip-text text-transparent">قلب ولاية عبري</span>
+            </h1>
+            <p class="text-gray-400 text-sm md:text-base max-w-xl mx-auto mb-10 leading-relaxed">
+                مرحباً بكم في Yakiniku. نجمع بين عراقة الطهي الياباني والمكونات الطازجة لنقدم تجربة استثنائية تأخذك في رحلة إلى طوكيو.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#menu" class="px-6 py-3.5 bg-jpRed text-white text-xs font-bold rounded shadow-lg shadow-jpRed/20 hover:bg-jpCrimson transition-premium">اطلب الآن</a>
+                <a href="#menu" class="px-6 py-3.5 bg-jpDark border border-gray-800 text-gray-400 text-xs font-bold rounded hover:text-white transition-premium">عرض المنيو</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 bg-jpDark border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="absolute -top-3 -right-3 w-16 h-16 border-t-2 border-r-2 border-jpGold"></div>
+                    <div class="absolute -bottom-3 -left-3 w-16 h-16 border-b-2 border-l-2 border-jpRed"></div>
+                    <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80" alt="Sushi Preparation" class="rounded shadow-2xl relative z-10 w-full object-cover h-[380px]">
+                </div>
+                <div>
+                    <span class="text-jpGold font-bold text-xs uppercase tracking-wider block mb-2">// تجربة مميزة وعصرية</span>
+                    <h2 class="text-3xl font-black text-white mb-6">مطعم ياكيني كو الفاخر</h2>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                        نحن مطعم يقدم أطباق يابانية عصرية تجمع بين النكهات اليابانية والمكونات الطازجة مع تجربة مميزة. نضمن لك جودة المكونات ونظافة التحضير لنرتقي بذوقك ونمنحك تجربة لا تُنسى في محافظة الظاهرة.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="py-24 bg-jpBlack">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-16">
+                <span class="text-jpRed font-bold text-xs block mb-2">// اختر طبقك المفضل</span>
+                <h2 class="text-3xl font-black text-white mb-3">منيو Yakiniku الأصيل</h2>
+                <div class="w-16 h-0.5 bg-jpGold mx-auto rounded"></div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2 mb-12" id="menu-tabs">
+                <button onclick="filterMenu('all')" class="category-btn active px-5 py-2 rounded-full bg-jpRed text-white font-bold text-xs transition-premium">الكل</button>
+                <button onclick="filterMenu('rice')" class="category-btn px-5 py-2 rounded-full bg-jpDark text-gray-400 font-medium text-xs hover:text-white border border-gray-800 transition-premium">الأرز ياباني</button>
+                <button onclick="filterMenu('tempura')" class="category-btn px-5 py-2 rounded-full bg-jpDark text-gray-400 font-medium text-xs hover:text-white border border-gray-800 transition-premium">التمبورا</button>
+                <button onclick="filterMenu('noodles')" class="category-btn px-5 py-2 rounded-full bg-jpDark text-gray-400 font-medium text-xs hover:text-white border border-gray-800 transition-premium">النودلز</button>
+                <button onclick="filterMenu('sushi')" class="category-btn px-5 py-2 rounded-full bg-jpDark text-gray-400 font-medium text-xs hover:text-white border border-gray-800 transition-premium">السوشي والبوريتو</button>
+                <button onclick="filterMenu('drinks')" class="category-btn px-5 py-2 rounded-full bg-jpDark text-gray-400 font-medium text-xs hover:text-white border border-gray-800 transition-premium">المشروبات</button>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="menu-container">
+                </div>
+        </div>
+    </section>
+
+    <div id="product-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 blur-backdrop hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-jpDark border border-jpGold/20 w-full max-w-md rounded-lg overflow-hidden shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal()" class="absolute top-3 left-3 bg-black/50 text-white w-7 h-7 rounded-full flex items-center justify-center hover:bg-jpRed transition-premium z-10"><i class="fas fa-times text-xs"></i></button>
+            <img id="modal-img" src="" alt="" class="w-full h-48 object-cover">
+            <div class="p-5">
+                <h3 id="modal-title" class="text-xl font-black text-white mb-1"></h3>
+                <p id="modal-desc" class="text-gray-400 text-xs mb-4 leading-relaxed"></p>
+                
+                <div class="flex items-center justify-between border-t border-b border-gray-800/60 py-3 mb-4">
+                    <span class="text-xs text-gray-400 font-medium">السعر الأساسي</span>
+                    <span id="modal-price" class="text-base font-black text-jpGold"></span>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-xs font-bold text-gray-300 mb-2">إضافات اختيارية:</label>
+                    <div class="space-y-2 text-xs">
+                        <label class="flex items-center gap-2 text-gray-400 cursor-pointer"><input type="checkbox" value="0.500" class="accent-jpRed rounded"> صوص ياكينيكو خاص (+0.500 ر.ع)</label>
+                        <label class="flex items-center gap-2 text-gray-400 cursor-pointer"><input type="checkbox" value="0.700" class="accent-jpRed rounded"> رقائق مقرمشة إضافية (+0.700 ر.ع)</label>
+                    </div>
+                </div>
+                
+                <div class="mb-5">
+                    <label class="block text-xs font-bold text-gray-300 mb-2">ملاحظاتك الخاصة:</label>
+                    <textarea id="modal-notes" rows="2" placeholder="مثال: بدون بصل، زيادة الصوص الجانبي..." class="w-full bg-jpBlack border border-gray-800 rounded p-2 text-xs text-white focus:outline-none focus:border-jpGold"></textarea>
+                </div>
+                
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center bg-jpBlack border border-gray-800 rounded">
+                        <button onclick="updateModalQty(-1)" class="px-2.5 py-1.5 hover:bg-gray-800 text-white text-xs"><i class="fas fa-minus"></i></button>
+                        <span id="modal-qty" class="px-3 text-xs font-bold text-white">1</span>
+                        <button onclick="updateModalQty(1)" class="px-2.5 py-1.5 hover:bg-gray-800 text-white text-xs"><i class="fas fa-plus"></i></button>
+                    </div>
+                    <button id="add-to-cart-btn" class="flex-1 py-2 bg-jpRed text-white text-xs font-bold rounded hover:bg-jpCrimson transition-premium">إضافة إلى السلة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-drawer" class="fixed top-0 bottom-0 left-0 w-full max-w-sm bg-jpDark border-r border-gray-800 z-50 transform -translate-x-full transition-transform duration-300 shadow-2xl flex flex-col hidden">
+        <div class="p-5 border-b border-gray-800 flex items-center justify-between bg-jpBlack">
+            <h3 class="text-base font-black text-white flex items-center gap-2"><i class="fas fa-shopping-bag text-jpGold"></i> سلة الطلبات</h3>
+            <button onclick="toggleCart()" class="text-gray-400 hover:text-white text-sm"><i class="fas fa-arrow-left"></i></button>
+        </div>
+        <div id="cart-items-container" class="flex-1 p-5 overflow-y-auto space-y-3">
+            </div>
+        <div class="p-5 border-t border-gray-800 bg-jpBlack space-y-4">
+            <div class="flex items-center justify-between font-bold text-sm text-white pt-1">
+                <span>المجموع الكلي:</span>
+                <span id="cart-total-price" class="text-jpGold font-black">0.000 ر.ع</span>
+            </div>
+            <button onclick="submitOrder()" class="w-full py-3 bg-jpGold text-jpBlack font-black text-xs rounded hover:bg-amber-400 transition-premium tracking-wide text-center block">إرسال الطلب وإتمام الشراء (WhatsApp)</button>
+        </div>
+    </div>
+
+    <div id="admin-dashboard" class="fixed inset-0 z-50 bg-jpBlack overflow-y-auto hidden">
+        <header class="bg-jpDark border-b border-gray-800 py-4 px-6 sticky top-0 flex justify-between items-center blur-backdrop">
+            <h2 class="text-base font-black text-jpGold flex items-center gap-2"><i class="fas fa-lock"></i> لوحة إدارة العمليات الحية | Yakiniku</h2>
+            <button onclick="toggleDashboard()" class="px-3 py-1.5 bg-jpRed text-white text-[10px] rounded font-bold hover:bg-jpCrimson transition-premium">الخروج للموقع</button>
+        </header>
+        <main class="max-w-7xl mx-auto p-6 space-y-6">
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="bg-jpDark p-4 rounded border border-gray-800">
+                    <p class="text-[10px] text-gray-500 font-bold uppercase mb-1">إجمالي الطلبات الفورية</p>
+                    <p class="text-xl font-black text-emerald-400" id="dash-orders-count">1 طلب</p>
+                </div>
+                <div class="bg-jpDark p-4 rounded border border-gray-800">
+                    <p class="text-[10px] text-gray-500 font-bold uppercase mb-1">المبيعات التقريبية اليوم</p>
+                    <p class="text-xl font-black text-jpGold">42.800 ر.ع</p>
+                </div>
+                <div class="bg-jpDark p-4 rounded border border-gray-800">
+                    <p class="text-[10px] text-gray-500 font-bold uppercase mb-1">الصنف الأكثر طلباً</p>
+                    <p class="text-xs font-bold text-gray-200">Premium Shrimp Sushi</p>
+                </div>
+            </div>
+
+            <div class="bg-jpDark border border-gray-800 rounded p-5">
+                <h3 class="text-sm font-black text-white mb-3"><i class="fas fa-shopping-basket text-jpRed ml-2"></i> شاشة إدارة الطلبات الواردة</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right text-xs">
+                        <thead>
+                            <tr class="text-gray-500 border-b border-gray-800">
+                                <th class="pb-2">رقم الطلب</th>
+                                <th class="pb-2">القيمة</th>
+                                <th class="pb-2">تحديث الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dash-orders-list" class="divide-y divide-gray-800/60 text-gray-300">
+                            <tr>
+                                <td class="py-3 font-bold text-white">#YK-4102</td>
+                                <td class="py-3 text-jpGold">7.500 ر.ع</td>
+                                <td class="py-3">
+                                    <select class="bg-jpBlack border border-gray-800 text-[10px] rounded p-1 text-gray-300">
+                                        <option>طلب جديد</option>
+                                        <option selected>قيد التحضير</option>
+                                        <option>جاهز</option>
+                                        <option>تم التسليم</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-jpDark border border-gray-800 rounded p-5">
+                <h3 class="text-sm font-black text-white mb-3"><i class="fas fa-edit text-jpGold ml-2"></i> إضافة طبق جديد أو تعديل السعر والوصف</h3>
+                <form onsubmit="event.preventDefault(); alert('تم محاكاة حفظ وتحديث الصنف في قاعدة البيانات بنجاح!');" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+                    <div>
+                        <label class="block text-[10px] text-gray-400 mb-1">اسم الطبق</label>
+                        <input type="text" placeholder="مثال: Special Kyoto Roll" class="w-full bg-jpBlack border border-gray-800 rounded p-2 text-xs text-white">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-gray-400 mb-1">السعر (ر.ع)</label>
+                        <input type="number" step="0.100" placeholder="3.200" class="w-full bg-jpBlack border border-gray-800 rounded p-2 text-xs text-white">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-gray-400 mb-1">التصنيف</label>
+                        <select class="w-full bg-jpBlack border border-gray-800 rounded p-2 text-xs text-white">
+                            <option>سوشي</option>
+                            <option>أرز</option>
+                            <option>نودلز</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full py-2 bg-jpGold text-jpBlack font-bold text-xs rounded hover:bg-amber-400 transition-premium">إضافة / تحديث البيانات</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <footer id="contact" class="bg-jpBlack border-t border-gray-950 pt-16 pb-6 text-xs text-gray-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8 mb-12">
+            <div>
+                <h4 class="text-lg font-black text-white mb-3">YAKINIKU</h4>
+                <p class="leading-relaxed mb-4">مطعم ياباني راقي يقدم لكم أشهى وأفخم الأطباق والوجبات الآسيوية المحضرة بطرق عصرية فريدة داخل ولاية عبري.</p>
+                <div class="flex gap-2">
+                    <a href="tel:76767657" class="w-8 h-8 bg-jpDark rounded-full flex items-center justify-center text-jpGold border border-gray-800 hover:bg-jpGold hover:text-jpBlack transition-premium"><i class="fas fa-phone-alt"></i></a>
+                    <a href="https://wa.me/96876767657" target="_blank" class="w-8 h-8 bg-jpDark rounded-full flex items-center justify-center text-emerald-400 border border-gray-800 hover:bg-emerald-500 hover:text-white transition-premium"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://yakiniku.odoo.com" target="_blank" class="w-8 h-8 bg-jpDark rounded-full flex items-center justify-center text-gray-400 border border-gray-800 hover:bg-white hover:text-black transition-premium"><i class="fas fa-globe"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-sm font-bold text-jpGold mb-3">تفاصيل الموقع والاتصال</h4>
+                <ul class="space-y-2">
+                    <li><i class="fas fa-map-marker-alt text-jpRed ml-2"></i> سلطنة عمان - ولاية عبري</li>
+                    <li><i class="fas fa-phone-square-alt text-jpRed ml-2"></i> هاتف: 76767657</li>
+                    <li><i class="fas fa-globe-asia text-jpRed ml-2"></i> الموقع الحالي: yakiniku.odoo.com</li>
+                    <li><i class="fas fa-clock text-jpRed ml-2"></i> ساعات العمل: 12:00 مساءً - 12:00 صباحاً</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-sm font-bold text-white mb-3">خريطة فرع عبري (Google Maps)</h4>
+                <div class="rounded border border-gray-800 h-32 bg-jpDark flex items-center justify-center text-center p-3">
+                    <div>
+                        <i class="fas fa-map-marked text-xl text-jpGold mb-1 block"></i>
+                        <p class="text-[11px]">ولاية عبري - محافظة الظاهرة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 text-center border-t border-gray-900 pt-6 text-[11px] text-gray-500">
+            &copy; 2026 مطعم ياكيني كو Yakiniku. جميع الحقوق محفوظة. صُمم بأعلى معايير الفخامة والـ Mobile-First.
+        </div>
+    </footer>
+
+    <script>
+        // قاعدة البيانات الشاملة لجميع أطباق المنيو المدرجة
+        const products = [
+            // قسم الأرز
+            { id: 1, category: 'rice', title_en: 'Yaki Chicken Rice', title_ar: 'أرز ياكي (دجاج)', desc: 'أرز ياباني مقلي مع دجاج وصوص ياكينيكو الخاص.', price: 2.500, img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=500&q=80' },
+            { id: 2, category: 'rice', title_en: 'Yaki Shrimp Rice', title_ar: 'أرز ياكي (روبيان)', desc: 'أرز ياباني مقلي ومميز مطبوخ مع حبات الروبيان الطازج ولحم الياكي الغني.', price: 2.500, img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=500&q=80' },
+            { id: 3, category: 'rice', title_en: 'Yaki Rice Plain', title_ar: 'Yaki Rice السادة', desc: 'أرز ياباني تقليدي مقلي غني بنكهات التوابل والبهارات الآسيوية الخفيفة.', price: 2.000, img: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=500&q=80' },
+            
+            // التمبورا والمقالي
+            { id: 4, category: 'tempura', title_en: 'Shrimp Tempura Meal', title_ar: 'وجبة Shrimp Tempura', desc: 'قطع روبيان جامبو مقرمشة ومقلية بحرفية على الطريقة اليابانية الفاخرة.', price: 2.600, img: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=500&q=80' },
+            { id: 5, category: 'tempura', title_en: 'Shrimp Tempura Individual', title_ar: 'طبق Shrimp Tempura', desc: 'روبيان مقرمش ذهبي يقدم فوراً وساخناً مع صوص تغميس فريد.', price: 2.200, img: 'https://images.unsplash.com/photo-1626132647523-66f5bf380027?auto=format&fit=crop&w=500&q=80' },
+            { id: 6, category: 'tempura', title_en: 'French Fries', title_ar: 'أصابع French Fries', desc: 'بطاطس مقلية مقرمشة وذهبية ومملحة بشكل مثالي وخفيف.', price: 0.600, img: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=500&q=80' },
+
+            // النودلز
+            { id: 7, category: 'noodles', title_en: 'Udon Chicken Noodle', title_ar: 'Udon Chicken Noodle', desc: 'مكرونة نودلز الأودون اليابانية السميكة مطبوخة بقطع الدجاج الطرية الغنية.', price: 1.900, img: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=500&q=80' },
+            { id: 8, category: 'noodles', title_en: 'Udon Vegetable Noodle', title_ar: 'Udon Vegetable Noodle', desc: 'نودلز أودون يابانية كلاسيكية مطبوخة ببراعة مع باقة من الخضار الطازجة.', price: 1.500, img: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=500&q=80' },
+            { id: 9, category: 'noodles', title_en: 'Crunchy Chicken Noodle', title_ar: 'Crunchy Chicken Noodle', desc: 'نودلز يابانية لذيذة مضافاً إليها الدجاج شديد القرمشة الشهي.', price: 1.800, img: 'https://images.unsplash.com/photo-1612927601601-6638404737ce?auto=format&fit=crop&w=500&q=80' },
+
+            // السوشي والبوريتو
+            { id: 10, category: 'sushi', title_en: 'Premium Chicken Sushi', title_ar: 'Premium Chicken Sushi', desc: 'سوشي فاخر محشو بقطع الدجاج المتبلة مع السمسم والأفوكادو الطازج.', price: 2.800, img: 'https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=500&q=80' },
+            { id: 11, category: 'sushi', title_en: 'Premium Shrimp Sushi', title_ar: 'Premium Shrimp Sushi', desc: 'سوشي الروبيان الفاخر والمعد بأفضل المكونات والنكهات الأصيلة.', price: 3.000, img: 'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=500&q=80' },
+            { id: 12, category: 'sushi', title_en: 'Uramaki Sushi Chicken', title_ar: 'Uramaki Sushi Chicken', desc: 'لفائف الأوراماكي المعكوسة والمميزة بحشوة دجاج طرية غنية بالنكهة.', price: 3.000, img: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=500&q=80' },
+            { id: 13, category: 'sushi', title_en: 'Uramaki Sushi Shrimp', title_ar: 'Uramaki Sushi Shrimp', desc: 'لفائف السوشي معكوسة الأرز ومملوءة بقطع الروبيان الساحرة التمبورا.', price: 3.300, img: 'https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=500&q=80' },
+            { id: 14, category: 'sushi', title_en: 'Crunchy Chicken Sushi', title_ar: 'Crunchy Chicken Sushi', desc: 'قطع سوشي تجمع ما بين طراوة المكونات الداخلية وقرمشة الدجاج الخارجي.', price: 3.300, img: 'https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=500&q=80' },
+            { id: 15, category: 'sushi', title_en: 'Crunchy Shrimp Sushi', title_ar: 'Crunchy Shrimp Sushi', desc: 'سوشي الروبيان الذهبي المغطى بحبات المقرمشات وصوص الترياكي الفاخر.', price: 3.500, img: 'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=500&q=80' },
+            { id: 16, category: 'sushi', title_en: 'Burrito Chicken Sushi', title_ar: 'Burrito Chicken Sushi', desc: 'ابتكار ياباني يدمج شكل البوريتو الكبير بلفافات سوشي الدجاج المميز.', price: 3.500, img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=80' },
+            { id: 17, category: 'sushi', title_en: 'Burrito Shrimp Sushi', title_ar: 'Burrito Shrimp Sushi', desc: 'بوريتو السوشي الحصري محشو بالكامل بروبيان مقرمش وصوص كريمي فاخر.', price: 3.700, img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=80' },
+
+            // المشروبات اليابانية
+            { id: 18, category: 'drinks', title_en: 'Luffy Punch Special', title_ar: 'Luffy Punch', desc: 'مشروب استوائي منعش مستوحى من نكهات الفواكه الآسيوية الرائعة.', price: 1.500, img: 'https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=500&q=80' },
+            { id: 19, category: 'drinks', title_en: 'Zoro Storm Mojito', title_ar: 'Zoro Storm', desc: 'عاصفة النعناع والليمون الحيوية مع لمسة الماتشا اليابانية المنعشة.', price: 1.500, img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=500&q=80' },
+            { id: 20, category: 'drinks', title_en: 'Sanji Flame Soda', title_ar: 'Sanji Flame', desc: 'مزيج فوار من التوت والرمان متوهج ويقدم مثلجاً بلمسة متألقة.', price: 1.500, img: 'https://images.unsplash.com/photo-1497534446932-c925b458314e?auto=format&fit=crop&w=500&q=80' }
+        ];
+
+        let cart = [];
+        let currentProduct = null;
+        let currentQty = 1;
+
+        // توليد بطاقات المنيو داخل الواجهة
+        function renderMenu(items) {
+            const container = document.getElementById('menu-container');
+            container.innerHTML = '';
+            items.forEach(product => {
+                const card = document.createElement('div');
+                card.className = "bg-jpDark border border-gray-900 rounded-lg overflow-hidden group hover:border-jpGold/30 transition-premium flex flex-col justify-between";
+                card.innerHTML = `
+                    <div>
+                        <div class="relative overflow-hidden h-44">
+                            <img src="${product.img}" alt="${product.title_ar}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="absolute top-3 right-3 bg-black/85 text-jpGold px-2 py-0.5 text-[11px] font-bold rounded border border-jpGold/20">${product.price.toFixed(3)} ر.ع</div>
+                        </div>
+                        <div class="p-4">
+                            <span class="text-[10px] text-jpGold font-medium block mb-1 tracking-wider">${product.title_en}</span>
+                            <h3 class="text-base font-bold text-white mb-2">${product.title_ar}</h3>
+                            <p class="text-gray-400 text-[11px] line-clamp-2 leading-relaxed">${product.desc}</p>
+                        </div>
+                    </div>
+                    <div class="p-4 pt-0">
+                        <button onclick="openModal(${product.id})" class="w-full py-2 bg-jpBlack text-gray-300 font-bold text-[11px] rounded border border-gray-800 hover:bg-jpRed hover:text-white hover:border-jpRed transition-premium"><i class="fas fa-plus ml-1"></i> خيارات وتخصيص الطبق</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // فلترة المنتجات حسب التبويبات
+        function filterMenu(category) {
+            const buttons = document.querySelectorAll('#menu-tabs button');
+            buttons.forEach(btn => btn.className = "category-btn px-5 py-2 rounded-full bg-jpDark text-gray-400 font-medium text-xs hover:text-white border border-gray-800 transition-premium");
+            event.target.className = "category-btn active px-5 py-2 rounded-full bg-jpRed text-white font-bold text-xs transition-premium shadow-md";
+
+            if (category === 'all') {
+                renderMenu(products);
+            } else {
+                renderMenu(products.filter(p => p.category === category));
+            }
+        }
+
+        // فتح وإغلاق نافذة التخصيص المنبثقة
+        function openModal(id) {
+            currentProduct = products.find(p => p.id === id);
+            currentQty = 1;
+            document.getElementById('modal-qty').innerText = currentQty;
+            document.getElementById('modal-img').src = currentProduct.img;
+            document.getElementById('modal-title').innerText = currentProduct.title_ar;
+            document.getElementById('modal-desc').innerText = currentProduct.desc;
+            document.getElementById('modal-price').innerText = currentProduct.price.toFixed(3) + " ريال عماني";
+            document.getElementById('modal-notes').value = '';
+            
+            document.querySelectorAll('#product-modal input[type="checkbox"]').forEach(cb => cb.checked = false);
+
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.remove('opacity-0'), 50);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        function updateModalQty(amount) {
+            currentQty += amount;
+            if (currentQty < 1) currentQty = 1;
+            document.getElementById('modal-qty').innerText = currentQty;
+        }
+
+        // إضافة العناصر المخصصة إلى سلة المشتريات
+        document.getElementById('add-to-cart-btn').addEventListener('click', () => {
+            let extraCost = 0;
+            let selectedExtras = [];
+            document.querySelectorAll('#product-modal input[type="checkbox"]:checked').forEach(cb => {
+                extraCost += parseFloat(cb.value);
+                selectedExtras.push(cb.parentNode.textContent.trim());
+            });
+
+            const finalPrice = currentProduct.price + extraCost;
+            const itemNotes = document.getElementById('modal-notes').value;
+
+            cart.push({
+                id: Date.now(),
+                title: currentProduct.title_ar,
+                basePrice: finalPrice,
+                qty: currentQty,
+                extras: selectedExtras,
+                notes: itemNotes
+            });
+
+            updateCartUI();
+            closeModal();
+            toggleCart();
+        });
+
+        // تحديث واجهة سلة التسوق
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.reduce((acc, i) => acc + i.qty, 0);
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = '';
+
+            let grandTotal = 0;
+            cart.forEach(item => {
+                const totalItemPrice = item.basePrice * item.qty;
+                grandTotal += totalItemPrice;
+
+                const itemDiv = document.createElement('div');
+                itemDiv.className = "p-3 bg-jpBlack border border-gray-800 rounded flex justify-between items-start gap-4";
+                itemDiv.innerHTML = `
+                    <div class="flex-1 text-right">
+                        <h4 class="text-xs font-bold text-white">${item.title} <span class="text-gray-500 font-normal">x${item.qty}</span></h4>
+                        ${item.extras.length > 0 ? `<p class="text-[10px] text-jpGold mt-0.5">${item.extras.join(', ')}</p>` : ''}
+                        ${item.notes ? `<p class="text-[9px] text-gray-400 italic mt-0.5">ملاحظة: ${item.notes}</p>` : ''}
+                        <p class="text-[11px] font-bold text-jpGold mt-1.5">${totalItemPrice.toFixed(3)} ر.ع</p>
+                    </div>
+                    <button onclick="removeFromCart(${item.id})" class="text-gray-500 hover:text-jpRed transition-premium"><i class="fas fa-trash-alt text-xs"></i></button>
+                `;
+                container.appendChild(itemDiv);
+            });
+
+            document.getElementById('cart-total-price').innerText = grandTotal.toFixed(3) + " ر.ع";
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            if (drawer.classList.contains('hidden')) {
+                drawer.classList.remove('hidden');
+                setTimeout(() => drawer.classList.remove('-translate-x-full'), 50);
+            } else {
+                drawer.classList.add('-translate-x-full');
+                setTimeout(() => drawer.classList.add('hidden'), 300);
+            }
+        }
+
+        // إرسال الفاتورة والطلبات مباشرة للـ WhatsApp بدون خيارات استلام
+        function submitOrder() {
+            if (cart.length === 0) {
+                alert('سلة المشتريات فارغة حالياً!');
+                return;
+            }
+
+            let textMsg = `*طلب جديد فاخر من موقع Yakiniku الإلكتروني*\n`;
+            textMsg += `==============================\n\n`;
+
+            let costSum = 0;
+            cart.forEach((item, index) => {
+                const subCost = item.basePrice * item.qty;
+                costSum += subCost;
+                textMsg += `${index + 1}. *${item.title}* (الكمية: ${item.qty})\n`;
+                if(item.extras.length > 0) textMsg += `   - الإضافات: ${item.extras.join(', ')}\n`;
+                if(item.notes) textMsg += `   - ملاحظات: ${item.notes}\n`;
+                textMsg += `   - السعر: ${subCost.toFixed(3)} ر.ع\n\n`;
+            });
+
+            textMsg += `==============================\n`;
+            textMsg += `*المجموع الإجمالي المطلوب:* ${costSum.toFixed(3)} ريال عماني`;
+
+            // تغذية لوحة تحكم الإدارة فورياً بالطلب الجديد بشكل محاكي ذكي
+            const adminRows = document.getElementById('dash-orders-list');
+            const newOrderRow = document.createElement('tr');
+            newOrderRow.innerHTML = `
+                <td class="py-2 font-bold text-white">#YK-${Math.floor(1000 + Math.random() * 9000)}</td>
+                <td class="py-2 text-jpGold">${costSum.toFixed(3)} ر.ع</td>
+                <td class="py-2"><span class="px-1.5 py-0.5 bg-sky-500/20 text-sky-400 text-[10px] rounded">طلب جديد</span></td>
+            `;
+            adminRows.insertBefore(newOrderRow, adminRows.firstChild);
+            document.getElementById('dash-orders-count').innerText = adminRows.children.length + " طلبات";
+
+            window.open(`https://wa.me/96876767657?text=${encodeURIComponent(textMsg)}`, '_blank');
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+
+        // فتح وإغلاق شاشة لوحة التحكم الإدارية
+        function toggleDashboard() {
+            const dash = document.getElementById('admin-dashboard');
+            if (dash.classList.contains('hidden')) {
+                dash.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                dash.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // تشغيل البناء عند تحميل الصفحة
+        window.onload = () => {
+            renderMenu(products);
+        };
+    </script>
+</body>
+</html>
